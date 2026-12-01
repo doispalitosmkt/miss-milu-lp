@@ -1038,6 +1038,16 @@ body.fora-do-hero .tela-cheia {
     min-height: 590px;
   }
 
+  /* Coluna de texto mais estreita: a avaliação desce para baixo do QR Code se faltar espaço */
+  .hero-actions {
+    flex-wrap: wrap;
+    row-gap: 16px;
+  }
+
+  .qr-texto {
+    max-width: 190px;
+  }
+
   .vitrine {
     grid-template-columns: 1fr;
   }
