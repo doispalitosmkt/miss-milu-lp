@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Miss Milú | Caixas Personalizadas</title>
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <!-- Tudo é local (fontes, fotos e scripts): funciona sem internet, abrindo este arquivo direto. -->
+  <link rel="stylesheet" href="estilo.css">
+</head>
+
+<body>
+  <main>
+    <!-- HERO: mesmo layout do site; o carrossel passa por todas as fotos do portfólio -->
+    <section class="hero" id="hero">
+      <div class="container">
+        <div class="hero-inner">
+          <div class="hero-content">
+            <span class="section-tag">Produção de Caixas Especiais</span>
+            <h1 class="hero-title">
+              Caixas personalizadas e sofisticadas <em>que falam pela sua marca</em>
+            </h1>
+            <p class="hero-sub">
+              Cada projeto é criado por Luciana Kawano, do conceito ao acabamento.
+              Caixas personalizadas para empresas que sabem que a caixa faz parte do produto.
+            </p>
+          </div>
+
+          <div class="hero-editorial-visual" id="hero-carrossel" role="button" tabindex="0"
+               aria-label="Projetos da Miss Milú. Clique para ver esta foto no portfólio.">
+            <img class="active" src="assets/fotos/08-casinhas/01.webp" alt="" width="1200" height="1500">
+            <img alt="" width="1200" height="1500">
+            <div class="hero-legenda" aria-hidden="true">
+              <span id="hero-segmento">Casinhas</span>
+              <span id="hero-contador"></span>
+            </div>
+          </div>
+
+          <div class="hero-actions">
+            <div class="qr-cartao">
+              <div class="qr-codigo" data-qr></div>
+              <div class="qr-texto">
+                <span class="qr-kicker">Aponte a câmera</span>
+                <strong class="qr-titulo">Solicite seu orçamento gratuito</strong>
+                <span class="qr-site">missmilu.com.br</span>
+              </div>
+            </div>
+            <div class="hero-trust">
+              <span class="hero-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+              <span>5.0 no Google</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUTOS: todos os projetos por segmento, com foto grande -->
+    <section class="produtos" id="produtos" aria-labelledby="produtos-titulo">
+      <div class="container produtos-cabecalho">
+        <span class="section-tag">Portfólio</span>
+        <h2 class="section-title" id="produtos-titulo">Projetos desenvolvidos para cada segmento</h2>
+        <p class="section-sub">Atendemos cada segmento de forma única, apresentando modelos específicos para valorizar a composição da ação.</p>
+      </div>
+
+      <nav class="segmentos" id="segmentos" aria-label="Segmentos do portfólio">
+        <div class="container-largo segmentos-lista" id="segmentos-lista"></div>
+      </nav>
+
+      <div class="container-largo vitrine" id="vitrine">
+        <aside class="vitrine-info">
+          <span class="vitrine-kicker" id="vitrine-kicker">Segmento 01 de 09</span>
+          <h3 class="vitrine-titulo" id="vitrine-titulo"></h3>
+          <p class="vitrine-descricao" id="vitrine-descricao"></p>
+
+          <div class="vitrine-contador" aria-live="polite">
+            <strong id="vitrine-atual">01</strong>
+            <span aria-hidden="true">/</span>
+            <span id="vitrine-total">00</span>
+          </div>
+
+          <div class="vitrine-controles">
+            <span class="vitrine-setas-grupo">
+              <button type="button" class="vitrine-seta" id="vitrine-anterior" aria-label="Foto anterior">&#8592;</button>
+              <button type="button" class="vitrine-seta" id="vitrine-proxima" aria-label="Próxima foto">&#8594;</button>
+            </span>
+            <div class="vitrine-modo" role="group" aria-label="Forma de exibição">
+              <button type="button" data-modo="vitrine" aria-pressed="true">Vitrine</button>
+              <button type="button" data-modo="grade" aria-pressed="false">Grade</button>
+            </div>
+            <button type="button" class="vitrine-seta" data-tela-cheia aria-label="Alternar tela cheia (F)" title="Tela cheia (F)">
+              <svg class="icone-entrar" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
+              <svg class="icone-sair" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M8 3v3a2 2 0 0 1-2 2H3M21 8h-3a2 2 0 0 1-2-2V3M3 16h3a2 2 0 0 1 2 2v3M16 21v-3a2 2 0 0 1 2-2h3"/></svg>
+            </button>
+          </div>
+
+          <button type="button" class="btn btn-primary vitrine-ampliar" id="vitrine-ampliar">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+            Ampliar foto
+          </button>
+
+          <button type="button" class="vitrine-seguinte" id="vitrine-seguinte">
+            Próximo segmento <strong id="vitrine-seguinte-nome"></strong>
+          </button>
+
+          <div class="qr-cartao vitrine-qr">
+            <div class="qr-codigo" data-qr></div>
+            <div class="qr-texto">
+              <span class="qr-kicker">Aponte a câmera</span>
+              <strong class="qr-titulo">Veja mais no site</strong>
+              <span class="qr-site">missmilu.com.br</span>
+            </div>
+          </div>
+        </aside>
+
+        <div class="vitrine-conteudo">
+          <figure class="vitrine-palco" id="vitrine-palco">
+            <img class="active" alt="">
+            <img alt="">
+            <button type="button" class="palco-nav palco-anterior" id="palco-anterior" aria-label="Foto anterior">&#8249;</button>
+            <button type="button" class="palco-nav palco-proxima" id="palco-proxima" aria-label="Próxima foto">&#8250;</button>
+            <span class="palco-etiqueta" id="palco-etiqueta" aria-hidden="true"></span>
+          </figure>
+          <div class="miniaturas" id="miniaturas" aria-label="Fotos do segmento"></div>
+          <div class="grade" id="grade" aria-label="Todas as fotos do segmento"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <img src="assets/img/miss-milu.webp" alt="Miss Milú" width="754" height="153">
+    missmilu.com.br &middot; (11) 98162-8872
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Foto ampliada" hidden>
+    <button type="button" class="lightbox-nav lightbox-anterior" id="lightbox-anterior" aria-label="Foto anterior">&#8249;</button>
+    <figure class="lightbox-palco">
+      <img id="lightbox-foto" alt="">
+      <figcaption class="lightbox-legenda">
+        <span id="lightbox-segmento"></span>
+        <span id="lightbox-contador"></span>
+      </figcaption>
+    </figure>
+    <button type="button" class="lightbox-nav lightbox-proxima" id="lightbox-proxima" aria-label="Próxima foto">&#8250;</button>
+    <button type="button" class="lightbox-fechar" id="lightbox-fechar" aria-label="Fechar">&times;</button>
+  </div>
+
+  <button type="button" class="tela-cheia" data-tela-cheia aria-label="Alternar tela cheia (F)" title="Tela cheia (F)">
+    <svg class="icone-entrar" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
+    <svg class="icone-sair" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M8 3v3a2 2 0 0 1-2 2H3M21 8h-3a2 2 0 0 1-2-2V3M3 16h3a2 2 0 0 1 2 2v3M16 21v-3a2 2 0 0 1 2-2h3"/></svg>
+  </button>
+
+  <script src="qr.js"></script>
+  <script src="fotos.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -7,6 +7,7 @@ on:
       - "lp/**"
       - "functions/**"
       - "integracoes/**"
+      - "apresentacao/**"
       - ".github/workflows/cloudflare-pages.yml"
   workflow_dispatch:
 
@@ -32,6 +33,8 @@ jobs:
           mkdir -p .cloudflare-pages-dist
           cp -a lp/. .cloudflare-pages-dist/
           rm -f .cloudflare-pages-dist/assets/portfolio/carrossel/07-velas-e-saboaria/20240724_112851.mp4
+          # Apresentação para eventos (versão online da pasta offline), em /apresentacao/
+          cp -a apresentacao .cloudflare-pages-dist/apresentacao
 
       # Chave do envio de leads ao CRM da agência (2P). Vem do segredo LEAD_2P_SECRET do repositório
       # e vai para o Cloudflare como segredo cifrado; nunca aparece no log. Sem o segredo, o passo é pulado.

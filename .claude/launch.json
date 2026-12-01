@@ -6,6 +6,12 @@
       "runtimeExecutable": "python3",
       "runtimeArgs": ["-m", "http.server", "3456", "--directory", "lp"],
       "port": 3456
+    },
+    {
+      "name": "apresentacao",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-m", "http.server", "3457", "--directory", "apresentacao"],
+      "port": 3457
     }
   ]
 }
