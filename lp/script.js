@@ -701,6 +701,19 @@ var missMiluPortfolio = (function () {
 
 
 
+/* Preserva o interesse pela casinha ao chegar ao formulário. */
+(function () {
+  var casinhasQuoteLink = document.querySelector('[data-orcamento-casinhas]');
+  var projectDescription = document.getElementById('descricao');
+  if (!casinhasQuoteLink || !projectDescription) return;
+
+  casinhasQuoteLink.addEventListener('click', function () {
+    if (!projectDescription.value.trim()) {
+      projectDescription.value = 'Tenho interesse em uma casinha personalizada.';
+    }
+  });
+})();
+
 /* === PORTFOLIO EDITORIAL: segmentos, curadoria, carrossel e lightbox === */
 (function () {
   var track = document.getElementById('portfolio-carousel-track');
@@ -714,6 +727,7 @@ var missMiluPortfolio = (function () {
   var carouselPrev = document.querySelector('.portfolio-carousel-prev');
   var carouselNext = document.querySelector('.portfolio-carousel-next');
   var filters = Array.prototype.slice.call(document.querySelectorAll('[data-filtro]'));
+  var casinhasLink = document.querySelector('[data-portfolio-casinhas]');
 
   var lightbox = document.getElementById('lightbox');
   var lightboxImg = document.getElementById('lightbox-img');
@@ -905,6 +919,25 @@ var missMiluPortfolio = (function () {
       buildSlides(category);
     });
   });
+
+  if (casinhasLink) {
+    casinhasLink.addEventListener('click', function () {
+      var casinhasFilter = filters.find(function (filter) {
+        return filter.getAttribute('data-filtro') === '08-casinhas';
+      });
+      if (!casinhasFilter) return;
+
+      if (casinhasFilter.disabled) {
+        missMiluPortfolio.ready.then(function () {
+          casinhasFilter.click();
+        }, function () {
+          casinhasFilter.click();
+        });
+      } else {
+        casinhasFilter.click();
+      }
+    });
+  }
 
   carouselPrev.addEventListener('click', function () {
     showSlide(activeIndex - 1);
