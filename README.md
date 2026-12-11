@@ -45,10 +45,6 @@ aplicação. A configuração equivalente para um projeto com integração Git s
 | Build output directory | `lp` |
 | Root directory | *(vazio; raiz do repositório)* |
 
-**GitHub Pages** (mantido em paralelo): publicada via workflow em
-[`.github/workflows/pages.yml`](.github/workflows/pages.yml) a partir da pasta
-`lp/`: https://doispalitosmkt.github.io/miss-milu-lp/
-
 ## Portfólio
 
 O catálogo estático do portfólio é gerado por `lp/assets/portfolio/catalogo.php`.
