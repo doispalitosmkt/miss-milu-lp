@@ -701,6 +701,52 @@ var missMiluPortfolio = (function () {
 
 
 
+/* === B-ROLL: parallax da foto de casinha entre segmentos e casinhas === */
+/* A foto anda mais devagar que a página. O CSS deixa 18% de sobra em cima e
+   embaixo; o deslocamento máximo (16% da altura do quadro) cabe nessa sobra. */
+(function () {
+  var frame = document.querySelector('[data-broll]');
+  var image = frame && frame.querySelector('.broll-img');
+  if (!frame || !image) return;
+
+  var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var MAX_SHIFT = 0.16;
+  var ticking = false;
+
+  function update() {
+    ticking = false;
+
+    if (reducedMotion.matches) {
+      image.style.transform = '';
+      return;
+    }
+
+    var rect = frame.getBoundingClientRect();
+    var viewport = window.innerHeight || document.documentElement.clientHeight;
+    if (rect.bottom < 0 || rect.top > viewport) return;
+
+    /* 1 quando o quadro entra por baixo, -1 quando sai por cima. */
+    var progress = (rect.top + rect.height / 2 - viewport / 2) / ((viewport + rect.height) / 2);
+    progress = Math.max(-1, Math.min(1, progress));
+
+    var shift = -progress * rect.height * MAX_SHIFT;
+    image.style.transform = 'translate3d(0, ' + shift.toFixed(1) + 'px, 0)';
+  }
+
+  function requestUpdate() {
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(update);
+  }
+
+  window.addEventListener('scroll', requestUpdate, { passive: true });
+  window.addEventListener('resize', requestUpdate);
+  if (reducedMotion.addEventListener) {
+    reducedMotion.addEventListener('change', requestUpdate);
+  }
+  requestUpdate();
+})();
+
 /* Preserva o interesse pela casinha ao chegar ao formulário. */
 (function () {
   var casinhasQuoteLink = document.querySelector('[data-orcamento-casinhas]');
