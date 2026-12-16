@@ -514,10 +514,12 @@ textarea:focus-visible {
   grid-template-columns: minmax(0, 0.8fr) minmax(480px, 1.2fr);
 }
 
+/* Quando o texto fica mais alto que o vídeo, o vídeo acompanha para não sobrar vazio. */
 .produto-visual {
   position: relative;
   display: block;
-  align-self: start;
+  align-self: stretch;
+  width: 100%;
   min-height: 760px;
   aspect-ratio: 9 / 16;
   overflow: hidden;
@@ -531,7 +533,7 @@ textarea:focus-visible {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center;
+  object-position: 70% center;
 }
 
 .produto-conteudo {
@@ -2554,6 +2556,23 @@ body.capture-mode .faq-header {
 
   .footer-top {
     gap: 42px;
+  }
+}
+
+/* Produto em tablet em pé: vídeo em cima do texto, sem passar da altura da tela */
+@media (max-width: 900px) {
+  .produto-inner {
+    min-height: 0;
+    grid-template-columns: 1fr;
+  }
+
+  .produto-visual {
+    min-height: 0;
+    max-height: 82svh;
+  }
+
+  .produto-visual video {
+    object-position: 50% 25%;
   }
 }
 
