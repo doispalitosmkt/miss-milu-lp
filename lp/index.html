@@ -66,24 +66,207 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    "name": "Miss Milú Caixas Personalizadas",
-    "url": "https://missmilu.com.br/",
-    "description": "Caixas rígidas cartonadas artesanais e personalizadas para empresas.",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "Rua Napoleão de Barros, 202",
-      "addressLocality": "Vila Clementino, São Paulo",
-      "addressRegion": "SP",
-      "postalCode": "04024-007",
-      "addressCountry": "BR"
-    },
-    "telephone": "+55-11-98162-8872",
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "5.0",
-      "reviewCount": "12"
-    }
+    "@graph": [
+      {
+        "@type": [
+          "Organization",
+          "LocalBusiness"
+        ],
+        "@id": "https://missmilu.com.br/#organization",
+        "name": "Miss Milú Caixas Personalizadas",
+        "url": "https://missmilu.com.br/",
+        "description": "Caixas rígidas cartonadas artesanais e personalizadas para empresas.",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Rua Napoleão de Barros, 202, Vila Clementino",
+          "addressLocality": "São Paulo",
+          "addressRegion": "SP",
+          "postalCode": "04024-007",
+          "addressCountry": "BR"
+        },
+        "telephone": "+55 11 98162-8872",
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": "5.0",
+          "reviewCount": "9"
+        },
+        "logo": "https://missmilu.com.br/assets/logos/miss-milu.webp",
+        "image": "https://missmilu.com.br/assets/img/luciana-kawano-og.png",
+        "taxID": "33.447.811/0001-94",
+        "areaServed": {
+          "@type": "Country",
+          "name": "Brasil"
+        },
+        "founder": {
+          "@type": "Person",
+          "name": "Luciana Kawano"
+        },
+        "sameAs": [
+          "https://www.instagram.com/misssmilu/",
+          "https://www.facebook.com/missmilu",
+          "https://www.linkedin.com/company/missmilu",
+          "https://www.tiktok.com/@missmilu"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://missmilu.com.br/#website",
+        "url": "https://missmilu.com.br/",
+        "name": "Miss Milú",
+        "inLanguage": "pt-BR",
+        "publisher": {
+          "@id": "https://missmilu.com.br/#organization"
+        }
+      },
+      {
+        "@type": "Service",
+        "@id": "https://missmilu.com.br/#servico-1",
+        "name": "Caixas rígidas cartonadas personalizadas",
+        "serviceType": "Caixas rígidas cartonadas personalizadas",
+        "description": "Caixas artesanais feitas sob medida para empresas, com personalização de acordo com cada projeto.",
+        "provider": {
+          "@id": "https://missmilu.com.br/#organization"
+        },
+        "areaServed": {
+          "@type": "Country",
+          "name": "Brasil"
+        }
+      },
+      {
+        "@type": "Service",
+        "@id": "https://missmilu.com.br/#servico-2",
+        "name": "Press kits",
+        "serviceType": "Press kits",
+        "description": "Caixas diferenciadas e disposições inteligentes para press kits.",
+        "provider": {
+          "@id": "https://missmilu.com.br/#organization"
+        },
+        "areaServed": {
+          "@type": "Country",
+          "name": "Brasil"
+        }
+      },
+      {
+        "@type": "Service",
+        "@id": "https://missmilu.com.br/#servico-3",
+        "name": "Brindes e gifts especiais",
+        "serviceType": "Brindes e gifts especiais",
+        "description": "Caixas únicas para entregas especiais e, em alguns casos, apoio na escolha dos brindes.",
+        "provider": {
+          "@id": "https://missmilu.com.br/#organization"
+        },
+        "areaServed": {
+          "@type": "Country",
+          "name": "Brasil"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://missmilu.com.br/#faq",
+        "inLanguage": "pt-BR",
+        "isPartOf": {
+          "@id": "https://missmilu.com.br/#website"
+        },
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Qual é o pedido mínimo?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No geral, para caixas rígidas cartonadas, o pedido mínimo ideal é de 30 unidades. Para caixas semirígidas padrão (bases brancas com tampas personalizadas), o mínimo é de 100 unidades. Esses números garantem que o processo de personalização seja viável e que o seu custo por unidade fique justo."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Como funciona o orçamento?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "É simples. Você preenche o formulário aqui na página ou manda mensagem pelo WhatsApp, explicando o que precisa. A equipe de atendimento analisa o seu projeto e entra em contato em até 24 horas úteis com um parecer e orçamento."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Vocês têm catálogo com valores?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Não temos um catálogo geral com valores fixos, pois a maioria dos nossos projetos são específicos e personalizados. Temos um portfólio com alguns dos modelos mais produzidos de cada segmento. Para solicitar o orçamento, entre em contato pelo WhatsApp. Em datas sazonais produzimos alguns modelos a pronta entrega e, aí sim, elaboramos um catálogo específico com valores."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "A Miss Milú cria o layout da caixa?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Se necessário, sim. Mas alguns projetos também chegam prontos de agências ou criativos. Se você não tem quem faça a criação dos layouts, podemos te ajudar com isso: entendemos o seu produto e a sua marca, e desenvolvemos um layout com a sua logo para você. Se for algo simples, como escolher uma imagem de fundo e detalhes de banco de imagens, nem cobramos por isso. Se precisar ser algo mais elaborado e construtivo, com ilustrações e desenvolvimento mais aprofundado, conversamos sobre o orçamento adicional para a contratação de uma designer profissional que trabalha conosco."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Qual é o prazo de produção?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "O prazo varia conforme a quantidade e o nível de personalização. Em geral, de 15 a 20 dias úteis após o layout aprovado e o pedido confirmado. A produção de amostras varia muito conforme a complexidade do projeto, pois é feita manualmente."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Como funciona a forma de pagamento?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A forma de pagamento padrão é 50% de sinal e 50% na entrega. Parcelamos em até 12x com link no cartão de crédito, com cobrança de juros conforme o parcelamento escolhido. Para faturamento no segmento corporativo, em alguns casos, a aprovação depende da análise do nosso departamento financeiro."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Vocês atendem fora de São Paulo?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sim. A Miss Milú entrega para todo o Brasil via transportadoras parceiras. O prazo e o custo são informados conforme as caixas ficam prontas, pois dependem da volumetria (peso x volume) para o cálculo. É importante ficar atento às informações de previsão que as transportadoras informam, pois algumas cobram taxas de reentrega, e a Miss Milú não se responsabiliza por esses casos."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "O que diferencia uma caixa rígida de uma semirrígida?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A caixa rígida cartonada tem estrutura firme, feita em papel paraná de gramatura 1,7 ou 1,9, revestido com papel color plus, papel especial ou tecido, ou ainda com impressão do layout. É considerada uma caixa mais premium, com rigidez e imponência, usada para impressionar e impactar em qualquer entrega. Já a caixa semirrígida é feita em papel cartão, mais maleável, porém com gramatura superior, normalmente de 300g, apesar de também ser firme. Ela é desmontável e é feita em corte e vinco."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "O que é uma Caixa Híbrida?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "É o modelo que chamamos de meio-termo entre a caixa rígida e a semirrígida. A caixa híbrida mistura materiais na mesma caixa: a base normalmente é semirrígida, em triplex 300g, e a tampa é rígida cartonada. O fechamento pode ser em gaveta, caixa livro com fita, dupla abertura ou ímã."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Tem caixa mais barata que a semirrígida?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Nossas caixas são produzidas de forma personalizada e única para cada cliente. Utilizamos materiais com acabamento de qualidade, acompanhamos cada etapa da produção e entregamos beleza em cada detalhe. Não trabalhamos com caixas de varejo de baixo custo. Somos uma empresa que entrega qualidade e valor para cada projeto, e a composição do preço de um produto personalizado engloba não só o custo do material, mas também o tempo, a dedicação, a personalização do atendimento e a mão de obra da produção."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Vocês fazem protótipo?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sim, fazemos. O custo de um protótipo é mais alto do que o de uma caixa que entra em produção, porque é um trabalho totalmente manual, que exige dedicação e tempo para apenas uma caixa. O valor depende da complexidade do projeto. Em alguns casos, dependendo da análise do projeto, podemos ressarcir o valor do protótipo depois do job aprovado, num prazo de 5 a 10 dias após a aprovação. Cada solicitação é analisada pontualmente."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "É possível criar berços internos e inserts personalizados?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sim. A Miss Milú desenvolve berços internos sob medida para encaixar perfeitamente no seu produto. Isso é especialmente útil para kits, press kits e gifts corporativos que precisam apresentar vários itens de forma organizada e elegante."
+            }
+          }
+        ]
+      }
+    ]
   }
   </script>
 </head>
