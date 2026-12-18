@@ -773,7 +773,15 @@ var missMiluPortfolio = (function () {
   var carouselPrev = document.querySelector('.portfolio-carousel-prev');
   var carouselNext = document.querySelector('.portfolio-carousel-next');
   var filters = Array.prototype.slice.call(document.querySelectorAll('[data-filtro]'));
-  var casinhasLink = document.querySelector('[data-portfolio-casinhas]');
+
+  /* As casinhas saíram dos filtros do portfólio e ficam todas na seção #casinhas. */
+  var casinhasCategory = '08-casinhas';
+  var casinhasTrack = document.querySelector('[data-casinhas-trilho]');
+  var casinhasTotal = document.querySelector('[data-casinhas-total]');
+  var casinhasPrev = document.querySelector('[data-casinhas-prev]');
+  var casinhasNext = document.querySelector('[data-casinhas-next]');
+  var casinhasSlides = [];
+  var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   var lightbox = document.getElementById('lightbox');
   var lightboxImg = document.getElementById('lightbox-img');
@@ -789,6 +797,7 @@ var missMiluPortfolio = (function () {
   var activeIndex = 0;
   var lightboxIndex = 0;
   var activeSlides = [];
+  var lightboxSlides = [];
   var touchStartX = 0;
   var catalogCategories = {};
   var failedSources = {};
@@ -815,7 +824,8 @@ var missMiluPortfolio = (function () {
     });
   }
 
-  function openLightbox(index) {
+  function openLightbox(slides, index) {
+    lightboxSlides = slides;
     showLightbox(index);
     lightbox.classList.add('active');
     document.body.style.overflow = 'hidden';
@@ -913,7 +923,7 @@ var missMiluPortfolio = (function () {
       button.appendChild(image);
       button.appendChild(label);
       button.addEventListener('click', function () {
-        openLightbox(index);
+        openLightbox(activeSlides, index);
       });
       track.appendChild(button);
 
@@ -933,16 +943,16 @@ var missMiluPortfolio = (function () {
   }
 
   function showLightbox(index) {
-    if (!activeSlides.length) return;
-    lightboxIndex = (index + activeSlides.length) % activeSlides.length;
-    var slide = activeSlides[lightboxIndex];
+    if (!lightboxSlides.length) return;
+    lightboxIndex = (index + lightboxSlides.length) % lightboxSlides.length;
+    var slide = lightboxSlides[lightboxIndex];
 
     lightboxImg.style.removeProperty('width');
     lightboxImg.src = slide.src;
     lightboxImg.alt = slide.alt;
     if (lightboxCaption) lightboxCaption.textContent = slide.caption;
 
-    var single = activeSlides.length < 2;
+    var single = lightboxSlides.length < 2;
     if (lightboxPrev) lightboxPrev.hidden = single;
     if (lightboxNext) lightboxNext.hidden = single;
   }
@@ -966,24 +976,82 @@ var missMiluPortfolio = (function () {
     });
   });
 
-  if (casinhasLink) {
-    casinhasLink.addEventListener('click', function () {
-      var casinhasFilter = filters.find(function (filter) {
-        return filter.getAttribute('data-filtro') === '08-casinhas';
-      });
-      if (!casinhasFilter) return;
+  function updateCasinhasArrows() {
+    if (!casinhasTrack || !casinhasPrev || !casinhasNext) return;
+    var maxScroll = casinhasTrack.scrollWidth - casinhasTrack.clientWidth;
+    casinhasPrev.disabled = casinhasTrack.scrollLeft <= 2;
+    casinhasNext.disabled = casinhasTrack.scrollLeft >= maxScroll - 2;
+  }
 
-      if (casinhasFilter.disabled) {
-        missMiluPortfolio.ready.then(function () {
-          casinhasFilter.click();
-        }, function () {
-          casinhasFilter.click();
-        });
-      } else {
-        casinhasFilter.click();
-      }
+  function scrollCasinhas(direction) {
+    if (!casinhasTrack) return;
+    casinhasTrack.scrollBy({
+      left: direction * Math.max(casinhasTrack.clientWidth * 0.8, 240),
+      behavior: reducedMotion.matches ? 'auto' : 'smooth'
     });
   }
+
+  function buildCasinhas() {
+    if (!casinhasTrack) return;
+
+    casinhasSlides = (catalogCategories[casinhasCategory] || []).filter(function (photo) {
+      return !failedSources[photo.src];
+    }).map(function (photo) {
+      return {
+        src: photo.src,
+        width: photo.width || 1448,
+        height: photo.height || 1086,
+        alt: 'Casinha personalizada Miss Milú',
+        caption: 'Casinhas'
+      };
+    });
+
+    casinhasTrack.innerHTML = '';
+    casinhasTrack.scrollLeft = 0;
+
+    casinhasSlides.forEach(function (slide, index) {
+      var item = document.createElement('li');
+      item.className = 'casinhas-modelo';
+      item.style.setProperty('--modelo-ratio', slide.width + ' / ' + slide.height);
+
+      var button = document.createElement('button');
+      button.type = 'button';
+      button.setAttribute('aria-label', 'Ampliar casinha, modelo ' + (index + 1) + ' de ' + casinhasSlides.length);
+
+      var image = document.createElement('img');
+      image.alt = '';
+      image.width = slide.width;
+      image.height = slide.height;
+      image.loading = 'lazy';
+      image.decoding = 'async';
+      image.addEventListener('error', function () {
+        failedSources[slide.src] = true;
+        buildCasinhas();
+      });
+      image.src = slide.src;
+
+      button.appendChild(image);
+      button.addEventListener('click', function () {
+        openLightbox(casinhasSlides, index);
+      });
+      item.appendChild(button);
+      casinhasTrack.appendChild(item);
+    });
+
+    if (casinhasTotal) {
+      casinhasTotal.textContent = casinhasSlides.length + (casinhasSlides.length === 1 ? ' modelo' : ' modelos');
+      casinhasTotal.hidden = !casinhasSlides.length;
+    }
+
+    updateCasinhasArrows();
+  }
+
+  if (casinhasTrack) {
+    casinhasTrack.addEventListener('scroll', updateCasinhasArrows, { passive: true });
+    window.addEventListener('resize', updateCasinhasArrows);
+  }
+  if (casinhasPrev) casinhasPrev.addEventListener('click', function () { scrollCasinhas(-1); });
+  if (casinhasNext) casinhasNext.addEventListener('click', function () { scrollCasinhas(1); });
 
   carouselPrev.addEventListener('click', function () {
     showSlide(activeIndex - 1);
@@ -1026,6 +1094,7 @@ var missMiluPortfolio = (function () {
       filter.disabled = false;
     });
     buildSlides(activeCategory);
+    buildCasinhas();
     carousel.setAttribute('aria-busy', 'false');
 
     if (catalog.errors.length && window.console && typeof window.console.warn === 'function') {
@@ -1037,6 +1106,7 @@ var missMiluPortfolio = (function () {
       filter.disabled = false;
     });
     buildSlides(activeCategory);
+    buildCasinhas();
     carousel.setAttribute('aria-busy', 'false');
 
     if (window.console && typeof window.console.error === 'function') {

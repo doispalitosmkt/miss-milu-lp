@@ -60,7 +60,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap"></noscript>
 
-  <link rel="stylesheet" href="style.css?v=20261215-video-3">
+  <link rel="stylesheet" href="style.css?v=20261218-casinhas-1">
 
   <!-- Dados estruturados para Google -->
   <script type="application/ld+json">
@@ -550,7 +550,6 @@
         <button type="button" class="portfolio-filtro" data-filtro="05-fotografos" aria-pressed="false">Fotógrafos</button>
         <button type="button" class="portfolio-filtro" data-filtro="06-padrinhos" aria-pressed="false">Padrinhos</button>
         <button type="button" class="portfolio-filtro" data-filtro="07-velas-e-saboaria" aria-pressed="false">Velas e Saboaria</button>
-        <button type="button" class="portfolio-filtro" data-filtro="08-casinhas" aria-pressed="false">Casinhas</button>
         <button type="button" class="portfolio-filtro" data-filtro="09-datas-sazonais" aria-pressed="false">Datas Sazonais</button>
       </div>
 
@@ -599,7 +598,7 @@
         <p>Mais do que embalagem, a casinha faz parte da apresentação. Forma, cores e ilustrações são pensadas para valorizar o que vai dentro e levar a identidade da sua marca até o último detalhe.</p>
         <div class="casinhas-destaque-acoes">
           <a class="btn btn-primary" href="#formulario" data-orcamento-casinhas>Solicitar uma casinha</a>
-          <a class="casinhas-destaque-link" href="#projetos" data-portfolio-casinhas>Ver mais modelos <span aria-hidden="true">&#8599;</span></a>
+          <a class="casinhas-destaque-link" href="#casinhas-modelos">Ver todos os modelos <span aria-hidden="true">&#8600;</span></a>
         </div>
       </div>
       <div class="casinhas-destaque-galeria" aria-label="Exemplos de casinhas criadas pela Miss Milú">
@@ -613,6 +612,18 @@
           <img src="assets/portfolio/carrossel/08-casinhas/20260826-11.webp" alt="Casinha verde personalizada com ilustrações de jardim" width="1448" height="1086" loading="lazy" decoding="async">
         </div>
       </div>
+    </div>
+
+    <!-- Todas as casinhas do catálogo (pasta 08-casinhas), inseridas pelo script. -->
+    <div class="container casinhas-modelos" id="casinhas-modelos">
+      <div class="casinhas-modelos-topo">
+        <h3 id="casinhas-modelos-title">Todos os modelos <span class="casinhas-modelos-total" data-casinhas-total hidden></span></h3>
+        <div class="casinhas-modelos-setas">
+          <button type="button" class="casinhas-modelos-seta" data-casinhas-prev aria-label="Ver modelos anteriores" disabled>&#8249;</button>
+          <button type="button" class="casinhas-modelos-seta" data-casinhas-next aria-label="Ver próximos modelos">&#8250;</button>
+        </div>
+      </div>
+      <ul class="casinhas-modelos-trilho" data-casinhas-trilho aria-label="Modelos de casinhas criados pela Miss Milú"></ul>
     </div>
   </section>
 
@@ -1307,6 +1318,6 @@
   </div>
 
   <script src="assets/portfolio/catalogo.js?v=af361d0703397551"></script>
-  <script src="script.js?v=20261211-broll-1"></script>
+  <script src="script.js?v=20261218-casinhas-1"></script>
 </body>
 </html>

@@ -13,6 +13,9 @@ do hero. Cada segmento possui uma pasta própria:
 8. `08-casinhas`
 9. `09-datas-sazonais`
 
+A pasta `08-casinhas` não aparece nos filtros do Portfólio: as fotos dela
+formam a galeria "Todos os modelos" da seção **Casinhas em destaque**.
+
 ## Funcionamento do catálogo
 
 O arquivo `assets/portfolio/catalogo.php` varre essas nove pastas localmente e
